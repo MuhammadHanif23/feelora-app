@@ -1,0 +1,29 @@
+# docker compose up --build   ->  http://localhost:8080
+# Isi rahasia di file .env (salin dari .env.example) sebelum menjalankan.
+services:
+  app:
+    build: .
+    ports: ["8080:80"]
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DB_DATABASE: feelora
+      DB_USERNAME: feelora
+      DB_PASSWORD: feelora_pass
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: feelora
+      MYSQL_USER: feelora
+      MYSQL_PASSWORD: feelora_pass
+      MYSQL_ROOT_PASSWORD: root_pass
+    volumes: ["dbdata:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot_pass"]
+      interval: 5s
+      retries: 20
+volumes:
+  dbdata:

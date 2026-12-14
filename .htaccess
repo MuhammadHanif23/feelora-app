@@ -1,0 +1,7 @@
+# Untuk shared hosting / cPanel yang document root-nya = folder proyek (bukan /public).
+# Semua request diarahkan ke folder public/. Idealnya document root diarahkan langsung ke /public (lihat DEPLOY.md).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+Options -Indexes
